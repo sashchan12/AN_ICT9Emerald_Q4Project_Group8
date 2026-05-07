@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Q4-Project-Group8</title>
+
+    <style>
+        /* MAIN BODY STYLE*/
+        body {
+            font-family: 'Gill Sans', 'Gill Sans MT', 'Trebuchet MS', sans-serif;
+            display: flex;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            scroll-behavior: smooth;
+            align-items: stretch;
+        }
+
+        .sidebar {
+            width: 260px;
+            background-color: #073980;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 30px 0;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+        }
+
+        .logo {
+            width: 100px;
+            border-radius: 100%;
+            margin: 0 auto 40px auto;
+            display: block;
+        }
+
+        .sidebar nav {
+            width: 100%;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 30px;
+            font-size: 20px;
+            transition: 0.5s;
+        }
+
+        .sidebar a:hover {
+            background-color: #002a63;
+            color: #ffffff;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            width: 100%;
+            min-height: 100vh;
+            padding: 40px;
+            background-image: url("maincontentbg.png");
+            background-repeat: repeat;
+            background-size: contain;
+            background-position: top left;
+        }
+
+        section {
+            min-height: 100vh;
+            padding-top: 20px;
+            margin-bottom: 50px;
+            scroll-margin-top: 20px;
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header-card {
+            background-color: #073980;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 15px;
+            display: inline-block;
+            font-size: 35px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            margin-top: 20px;
+        }
+
+        #quote,
+        .ntbk-header-box {
+            font-size: 25px;
+            font-style: italic;
+            color: #073980;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #073980;
+            background-color: rgba(255, 255, 255, 0.7);
+            display: block;
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* DASHBOARD */
+        .curriculum-header {
+            font-weight: bold;
+            color: #062556;
+            font-size: 30px;
+            text-align: left;
+        }
+
+        .curriculum-container {
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 50px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            max-width: 850px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .quarter {
+            margin-bottom: 25px;
+        }
+
+        .quarter-number {
+            display: inline-block;
+            background-color: #b2e2e2;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 25px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 12px;
+        }
+
+        .curriculum-container ul {
+            list-style-type: circle;
+            padding-left: 45px;
+            color: #445;
+        }
+
+        .curriculum-container li {
+            margin-bottom: 5px;
+            font-size: 20px;
+        }
+
+        /* VIRTUAL NOTEBOOKS */
+        .ntbk-link {
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+
+        .ntbk-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.5s ease;
+            width: 100%;
+            height: 320px;
+            margin: 0 auto;
+            text-decoration: none;
+        }
+
+        .ntbk-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0px 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .ntbk-banner {
+            height: 180px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-decoration: none;
+        }
+
+        .subj-uniform {
+            font-weight: bold;
+            font-size: 16px;
+            color: #073980;
+            line-height: 22px;
+            margin: 0px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.15);
+            text-decoration: none !important;
+        }
+
+        .ay-sy {
+            font-size: 12px;
+            color: #888;
+            margin-top: 10px;
+            text-decoration: none;
+        }
+
+        .teacher-name {
+            font-size: 11px;
+            color: #aaaaaa;
+            margin: 0px;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 10px;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        /* TASKS */
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.90);
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: none;
+            width: 430px;
+            min-height: 620px;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 15px;
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            background: #073980;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            transition: 0.5s;
+        }
+
+        .btn:hover {
+            background-color: #002a63 !important;
+            color: white !important;
+            border: none !important;
+        }
+
+        /* PROFILE */
+        .prf-header {
+            text-align: center;
+            margin-bottom: 20px;
+            margin-top: 50px;
+        }
+
+        .avatar-container {
+            width: 180px;
+            height: 180px;
+            margin: 25px auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #073980;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e5e5e5;
+            color: #073980;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .avatar-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .info-group {
+            margin-bottom: 22px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ececec;
+        }
+
+        .info-group:last-child {
+            border-bottom: none;
+        }
+
+        .info-group label {
+            font-size: 14px;
+            color: #8b8b8b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: block;
+            font-weight: bold;
+        }
+
+        .info-group p {
+            font-size: 18px;
+            color: #073980;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .container-tasks-profile {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 80px;
+            margin-top: 20px;
+            margin-left: auto;
+            margin-right: auto;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .task-profile-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.25);
+            border: none;
+        }
+
+        .task-input-group {
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .task-input-group label {
+            font-size: 11px;
+            color: #888;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .file-upload-task {
+            font-size: 12px;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .btn-custom {
+            margin-top: 10px;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            background: #073980;
+            color: white;
+            font-weight: bold;
+            transition: 0.5s;
+            cursor: pointer;
+        }
+
+        .btn-custom:hover {
+            background-color: #002a63 !important;
+            color: white !important;
+            border: none !important;
+        }
+
+        .student-card-title {
+            color: #073980;
+            font-size: 50px !important;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .academic-year {
+            font-size: 20px;
+            color: #7a7a7a;
+        }
+
+        .account-details-title {
+            color: #073980;
+            font-weight: bold;
+            margin-bottom: 35px;
+            font-size: 40px;
+        }
+
+        .student-card-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .student-card-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-bottom: 50px;
+        }
+
+        .academic-year {
+            font-size: 20px;
+            color: #7a7a7a;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* FOOTER */
+        .footer {
+            margin-top: 50px;
+            margin-bottom: 10px;
+            padding: 15px 20px;
+            text-align: center;
+            background-color: white;
+            color: #073980;
+            border: 2px solid #073980;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            font-size: 15px;
+            font-weight: bold;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <img src="logo.png" alt="Logo" class="logo">
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#notebooks">Virtual Notebooks</a>
+            <a href="#tasks">Tasks</a>
+            <a href="#profile">Profile</a>
+            <a href="LoginPage.html" class="logout-link">Logout</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+
+        <section id="dashboard">
+            <div class="header-row">
+                <div class="header-card">Dashboard</div>
+                <h3 class="curriculum-header">The Curriculum of OBMC's ICT 9</h3>
+            </div>
+
+            <div id="quote"></div>
+
+            <div class="curriculum-container">
+                <div class="quarter">
+                    <h5 class="quarter-number">I. 1st Quarter</h5>
+                    <ul>
+                        <li>Introduction to HTML</li>
+                        <li>Basic CSS Styling</li>
+                        <li>Quarter Project</li>
+                    </ul>
+                </div>
+
+                <div class="quarter">
+                    <h5 class="quarter-number">II. 2nd Quarter</h5>
+                    <ul>
+                        <li>Introduction to Bootstrap</li>
+                        <li>Boostrap with Forms</li>
+                        <li>Quarter Project</li>
+                    </ul>
+                </div>
+
+                <div class="quarter">
+                    <h5 class="quarter-number">III. 3rd Quarter</h5>
+                    <ul>
+                        <li>Introduction to JavaScript</li>
+                        <li>JavaScript data types, operators and variables</li>
+                        <li>JavaScript functions and events</li>
+                        <li>Quarter Project</li>
+                    </ul>
+                </div>
+
+                <div class="quarter">
+                    <h5 class="quarter-number">IV. 4th Quarter</h5>
+                    <ul>
+                        <li>Conditional Statements</li>
+                        <li>Iteration Statements</li>
+                        <li>Quarter Project</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="notebooks">
+            <div class="header-card">Virtual Notebooks</div>
+
+            <div class="container-fluid mt-3">
+                <div class="ntbk-header-box">Subjects with Missing Requirements</div>
+
+                <div class="row g-5">
+                    <div class="col-md-4">
+                        <a href="https://obmontessoriangeles.orangeapps.ph/oa_school/classfeed/ab4bddbc29ee0340b0afe4632248a551"
+                            class="ntbk-link">
+                            <div class="ntbk-card">
+                                <div class="ntbk-banner" style="background-image: url('ict.png');"></div>
+                                <div class="card-body">
+                                    <h5 class="subj-uniform">ICT 9-Emerald AY 2526</h5>
+                                    <p class="ay-sy">2025-2026</p>
+                                    <p class="teacher-name">LUISITO BALAJADIA</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-4">
+                       <a href="javascript:void(0);" class="ntbk-link" onclick="lockNotebook()">
+                            <div class="ntbk-card">
+                                <div class="ntbk-banner" style="background-image: url('filo.jpg');"></div>
+                                <div class="card-body">
+                                    <h5 class="subj-uniform">FILIPINO 9-Emerald AY 2526</h5>
+                                    <p class="ay-sy">2025-2026</p>
+                                    <p class="teacher-name">WINMHAR SALAZAR</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-4">
+                        <a href="javascript:void(0);" class="ntbk-link" onclick="lockNotebook()">
+                            <div class="ntbk-card">
+                                <div class="ntbk-banner" style="background-image: url('music.png');"></div>
+                                <div class="card-body">
+                                    <h5 class="subj-uniform">MUSIC AND ARTS 9-Emerald AY 2526</h5>
+                                    <p class="ay-sy">2025-2026</p>
+                                    <p class="teacher-name">AMELIA AGUIRRE</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-4">
+                        <a href="javascript:void(0);" class="ntbk-link" onclick="lockNotebook()">
+                            <div class="ntbk-card">
+                                <div class="ntbk-banner" style="background-image: url('pe.png');"></div>
+                                <div class="card-body">
+                                    <h5 class="subj-uniform">PEH 9-Emerald AY 2526</h5>
+                                    <p class="ay-sy">2025-2026</p>
+                                    <p class="teacher-name">MARK JOSEPH LAYUG</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-4">
+                        <a href="javascript:void(0);" class="ntbk-link" onclick="lockNotebook()">
+                            <div class="ntbk-card">
+                                <div class="ntbk-banner" style="background-image: url('ss.png');"></div>
+                                <div class="card-body">
+                                    <h5 class="subj-uniform">SOCIAL STUDIES 9-Emerald AY 2526</h5>
+                                    <p class="ay-sy">2025-2026</p>
+                                    <p class="teacher-name">RUEL ROQUE</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-4">
+                        <a href="javascript:void(0);" class="ntbk-link" onclick="lockNotebook()">
+                            <div class="ntbk-card">
+                                <div class="ntbk-banner" style="background-image: url('eng.png');"></div>
+                                <div class="card-body">
+                                    <h5 class="subj-uniform">ENGLISH 9-Emerald AY 2526</h5>
+                                    <p class="ay-sy">2025-2026</p>
+                                    <p class="teacher-name">ROGELIO JR ALEGRID</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div style="margin-top: 50px;"></div>
+
+                <div class="ntbk-header-box">Subjects with Complete Requirements</div>
+
+                <div class="row g-5">
+                    <div class="col-md-4">
+                        <a href="javascript:void(0);" class="ntbk-link" onclick="lockNotebook()">
+                            <div class="ntbk-card">
+                                <div class="ntbk-banner" style="background-image: url('ve.png');"></div>
+                                <div class="card-body">
+                                    <h5 class="subj-uniform">VALUES EDUCATION 9-Emerald AY 2526</h5>
+                                    <p class="ay-sy">2025-2026</p>
+                                    <p class="teacher-name">SEAN PATRICK MERCADO</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-4">
+                        <a href="javascript:void(0);" class="ntbk-link" onclick="lockNotebook()">
+                            <div class="ntbk-card">
+                                <div class="ntbk-banner" style="background-image: url('math.png');"></div>
+                                <div class="card-body">
+                                    <h5 class="subj-uniform">MATHEMATICS 9-Emerald AY 2526</h5>
+                                    <p class="ay-sy">2025-2026</p>
+                                    <p class="teacher-name">ANGELINA CRISTOBAL</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-4">
+                       <a href="javascript:void(0);" class="ntbk-link" onclick="lockNotebook()">
+                            <div class="ntbk-card">
+                                <div class="ntbk-banner" style="background-image: url('sci.png');"></div>
+                                <div class="card-body">
+                                    <h5 class="subj-uniform">SCIENCE 9-Emerald AY 2526</h5>
+                                    <p class="ay-sy">2025-2026</p>
+                                    <p class="teacher-name">AILENE GALANG</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-4">
+                        <a href="javascript:void(0);" class="ntbk-link" onclick="lockNotebook()">
+                            <div class="ntbk-card">
+                                <div class="ntbk-banner" style="background-image: url('lt.jpg');"></div>
+                                <div class="card-body">
+                                    <h5 class="subj-uniform">L.T. / L.O.P. 9-Emerald AY 2526</h5>
+                                    <p class="ay-sy">2025-2026</p>
+                                    <p class="teacher-name">RANDY SANTOS</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-4">
+                        <a href="javascript:void(0);" class="ntbk-link" onclick="lockNotebook()">
+                            <div class="ntbk-card">
+                                <div class="ntbk-banner" style="background-image: url('tle.jpeg');"></div>
+                                <div class="card-body">
+                                    <h5 class="subj-uniform">TLE 9-Emerald AY 2526</h5>
+                                    <p class="ay-sy">2025-2026</p>
+                                    <p class="teacher-name">ROSELLE SARMIENTO</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-4">
+                        <a href="javascript:void(0);" class="ntbk-link" onclick="lockNotebook()">
+                            <div class="ntbk-card">
+                                <div class="ntbk-banner" style="background-image: url('hr.png');"></div>
+                                <div class="card-body">
+                                    <h5 class="subj-uniform">HOMEROOM 9-Emerald AY 2526</h5>
+                                    <p class="ay-sy">2025-2026</p>
+                                    <p class="teacher-name">RUEL ROQUE</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tasks">
+            <div class="header-card">Tasks</div>
+
+            <div class="container-tasks-profile">
+                <div class="task-profile-card">
+                    <h3 class="subj-uniform" style="font-size: 22px;">ICT</h3>
+                    <p>Quarterly Project</p>
+                    <div class="task-input-group">
+                        <label>Attach File</label>
+                        <input type="file" class="file-upload-task" id="file-ict">
+                    </div>
+                    <button class="btn-custom" onclick="validateAndSubmit('file-ict')">Submit</button>
+                </div>
+
+                <div class="task-profile-card">
+                    <h3 class="subj-uniform" style="font-size: 22px;">Filipino</h3>
+                    <p>Seatwork #1</p>
+                    <div class="task-input-group">
+                        <label>Attach File</label>
+                        <input type="file" class="file-upload-task" id="file-filo">
+                    </div>
+                    <button class="btn-custom" onclick="validateAndSubmit('file-filo')">Submit</button>
+                </div>
+
+                <div class="task-profile-card">
+                    <h3 class="subj-uniform" style="font-size: 22px;">Music and Arts</h3>
+                    <p>Homework #2</p>
+                    <div class="task-input-group">
+                        <label>Attach File</label>
+                        <input type="file" class="file-upload-task" id="file-music">
+                    </div>
+                    <button class="btn-custom" onclick="validateAndSubmit('file-music')">Submit</button>
+                </div>
+
+                <div class="task-profile-card">
+                    <h3 class="subj-uniform" style="font-size: 22px;">PEH</h3>
+                    <p>Practical Test</p>
+                    <div class="task-input-group">
+                        <label>Attach File</label>
+                        <input type="file" class="file-upload-task" id="file-peh">
+                    </div>
+                    <button class="btn-custom" onclick="validateAndSubmit('file-peh')">Submit</button>
+                </div>
+
+                <div class="task-profile-card">
+                    <h3 class="subj-uniform" style="font-size: 22px;">Social Studies</h3>
+                    <p>4Q Performance Task</p>
+                    <div class="task-input-group">
+                        <label>Attach File</label>
+                        <input type="file" class="file-upload-task" id="file-ss">
+                    </div>
+                    <button class="btn-custom" onclick="validateAndSubmit('file-ss')">Submit</button>
+                </div>
+
+                <div class="task-profile-card">
+                    <h3 class="subj-uniform" style="font-size: 22px;">English</h3>
+                    <p>Homework #2</p>
+                    <div class="task-input-group">
+                        <label>Attach File</label>
+                        <input type="file" class="file-upload-task" id="file-eng">
+                    </div>
+                    <button class="btn-custom" onclick="validateAndSubmit('file-eng')">Submit</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="profile">
+
+            <div class="header-card mt-5">Profile</div>
+
+            <div class="container">
+
+                <div class="card student-card-container">
+
+                    <div class="student-card-content">
+
+                        <div class="prf-header">
+
+                            <h2 class="student-card-title"> STUDENT CARD </h2>
+                            <p class="academic-year"> Academic Year 2025-2026 </p>
+
+                        </div>
+
+                        <div class="avatar-container">
+                            <img src="blankAvatar.png" id="avatarPreview" alt="UPLOAD PHOTO"
+                                onerror="this.style.display='none'; this.parentNode.innerHTML='PHOTO';">
+                        </div>
+
+                        <label for="fileInput" class="btn"> Upload Photo </label>
+                        <input type="file" id="fileInput" style="display: none;">
+
+                    </div>
+                </div>
+
+                <div class="card">
+
+                    <h3 class="account-details-title">
+                        Account Details
+                    </h3>
+
+                    <div class="info-group">
+                        <label>Student Name</label>
+                        <p>Balajadia, Luisito</p>
+                    </div>
+
+                    <div class="info-group">
+                        <label>Student ID</label>
+                        <p>105216769</p>
+                    </div>
+
+                    <div class="info-group">
+                        <label>Grade & Section</label>
+                        <p>Grade 9 - Emerald</p>
+                    </div>
+
+                    <div class="info-group">
+                        <label>Email Address</label>
+                        <p>group8.ict@obmontessori.edu.ph</p>
+                    </div>
+
+                    <div class="info-group">
+                        <label>Home Campus</label>
+                        <p>O.B. Montessori Center - Angeles</p>
+                    </div>
+
+                    <button class="btn">
+                        Change Password
+                    </button>
+
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            Chan, Flickenger, Rodolofo | 9-Emerald
+        </footer>
+
+    </div>
+
+    <script>
+
+        /* FOR THE EVERYDAY QUOTE */
+        const quotes = [
+            "Seipsum Facit Persona - Man Makes Himself.",
+            "Be the change that you call for.",
+            "Ad dolore, ad gloriam - From pains to gains.",
+            "Be not afraid of growing slowly; be afraid only of standing still.",
+            "Don't let what you cannot do interfere with what you can do.",
+            "The best way to find yourself is to lose yourself in the service of others.",
+            "You don’t have to see the whole staircase, just take the first step.",
+            "Meaning is about making a difference, not having an audience.",
+            "Always be a first version of yourself and not a second rate version of someone else."
+        ];
+
+        function loadQuote() {
+            const display = document.getElementById("quote");
+            if (display) {
+                const randomIndex = Math.floor(Math.random() * quotes.length);
+                display.textContent = quotes[randomIndex];
+            }
+        }
+
+        /* FOR THE NON-ACCESSIBLE VN'S */
+        function lockNotebook() {
+            alert("Notebook locked by teacher! Site Check: Only ICT VN is unlocked.");
+        }
+
+        /* FOR THE TASKS */
+        function validateAndSubmit(inputId) {
+            const fileInput = document.getElementById(inputId);
+            if (fileInput && fileInput.files.length > 0) {
+                alert("File attached: " + fileInput.files[0].name + "\nTask submitted successfully!");
+            } else {
+                alert("Please select a file before submitting.");
+            }
+        }
+
+        /* FOR THE PFP */
+        window.onload = function () {
+            loadQuote();
+
+            const fileInput = document.getElementById('fileInput');
+            const avatarPreview = document.getElementById('avatarPreview');
+            if (fileInput) {
+                fileInput.addEventListener('change', function () {
+                    const file = this.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = (e) => avatarPreview.src = e.target.result;
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+        };
+    </script>
+</body>
+
+</html>
